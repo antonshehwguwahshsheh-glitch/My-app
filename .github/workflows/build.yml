@@ -14,14 +14,12 @@ jobs:
           flutter-version: '3.19.0'
           channel: 'stable'
       
-      # 1. Создаем проект с ПРАВИЛЬНЫМ именем прямо в текущую папку
-      # Флаг --project-name решает проблему с именем репозитория
+      # 1. Создаем проект с правильным именем
       - run: flutter create . --project-name my_app
       
-      # 2. Восстанавливаем твои файлы поверх созданных
-      - run: cp lib/main.dart .
-      - run: cp pubspec.yaml .
+      # 2. Копируем наш код поверх стандартного шаблона
       - run: mkdir -p lib
+      - run: cp lib/main.dart .
       - run: cp main.dart lib/main.dart
       
       # 3. Ставим зависимости и генерируем иконку

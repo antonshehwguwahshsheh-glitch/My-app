@@ -14,24 +14,24 @@ jobs:
           flutter-version: '3.19.0'
           channel: 'stable'
       
-      # 1. Создаем пустой проект Flutter (это сгенерирует все папки Android)
-      - run: flutter create .
+      # 1. Создаем проект с ПРАВИЛЬНЫМ именем прямо в текущую папку
+      # Флаг --project-name решает проблему с именем репозитория
+      - run: flutter create . --project-name my_app
       
-      # 2. Копируем твой код и настройки поверх созданного
+      # 2. Восстанавливаем твои файлы поверх созданных
       - run: cp lib/main.dart .
       - run: cp pubspec.yaml .
-      # Восстанавливаем структуру
       - run: mkdir -p lib
       - run: cp main.dart lib/main.dart
       
-      # 3. Устанавливаем зависимости и генерируем иконку
+      # 3. Ставим зависимости и генерируем иконку
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       
       # 4. Собираем APK
       - run: flutter build apk --release
       
-      # 5. Загружаем готовый файл
+      # 5. Отдаем готовый файл
       - uses: actions/upload-artifact@v4
         with:
           name: max-messenger-apk

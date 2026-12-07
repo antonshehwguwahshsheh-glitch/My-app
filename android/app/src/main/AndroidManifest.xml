@@ -5,5 +5,10 @@
         android:label="Макс"
         android:usesCleartextTraffic="true"
         android:icon="@mipmap/launcher_icon">
+        
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+            
     </application>
 </manifest>

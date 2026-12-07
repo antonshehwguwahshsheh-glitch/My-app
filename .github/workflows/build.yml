@@ -14,22 +14,21 @@ jobs:
           flutter-version: '3.19.0'
           channel: 'stable'
       
-      # 1. Создаем проект с правильным именем
       - run: flutter create . --project-name my_app
       
-      # 2. Копируем наш код поверх стандартного шаблона
+      # Копируем наши файлы ПОВЕРХ созданных Flutter
       - run: mkdir -p lib
       - run: cp lib/main.dart .
       - run: cp main.dart lib/main.dart
       
-      # 3. Ставим зависимости и генерируем иконку
+      # ВОТ ЭТА СТРОКА ВОЗВРАЩАЕТ ТВОЙ МАНИФЕСТ НА МЕСТО
+      - run: cp android/app/src/main/AndroidManifest.xml ./AndroidManifest.xml
+      - run: cp ./AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+      
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
-      
-      # 4. Собираем APK
       - run: flutter build apk --release
       
-      # 5. Отдаем готовый файл
       - uses: actions/upload-artifact@v4
         with:
           name: max-messenger-apk
